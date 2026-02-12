@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Interactive Medical Insurance Charges Dashboard with D3.js visualizations"
+    />
+    <title>Medical Insurance Charges Dashboard</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/charts.css" />
+
+    <!-- D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <h1 class="header-title">
+          <span class="icon">📊</span>
+          Medical Insurance Charges Dashboard
+        </h1>
+        <p class="header-subtitle">
+          Interactive analysis of 1,339 insurance records
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+      <!-- Key Metrics Cards -->
+      <section class="metrics-grid">
+        <div class="metric-card floating-card">
+          <div class="metric-icon">📈</div>
+          <div class="metric-label">Total Records</div>
+          <div class="metric-value" data-target="1339">0</div>
+        </div>
+
+        <div class="metric-card floating-card">
+          <div class="metric-icon">💰</div>
+          <div class="metric-label">Average Charge</div>
+          <div class="metric-value" data-target="13270" data-prefix="$">$0</div>
+        </div>
+
+        <div class="metric-card floating-card">
+          <div class="metric-icon">🚬</div>
+          <div class="metric-label">Smokers</div>
+          <div class="metric-value" data-target="20.5" data-suffix="%">0%</div>
+        </div>
+
+        <div class="metric-card floating-card">
+          <div class="metric-icon">👥</div>
+          <div class="metric-label">Average Age</div>
+          <div class="metric-value" data-target="39">0</div>
+          <div class="metric-subtext">years</div>
+        </div>
+
+        <div class="metric-card floating-card">
+          <div class="metric-icon">⚖️</div>
+          <div class="metric-label">Average BMI</div>
+          <div class="metric-value" data-target="30.7">0</div>
+        </div>
+      </section>
+
+      <!-- Filter Panel -->
+      <section class="filter-panel">
+        <h2 class="section-title">Filters</h2>
+        <div class="filters-grid">
+          <div class="filter-group">
+            <label for="age-filter">Age Range</label>
+            <div class="range-slider">
+              <input type="range" id="age-min" min="18" max="64" value="18" />
+              <input type="range" id="age-max" min="18" max="64" value="64" />
+              <div class="range-values">
+                <span id="age-min-val">18</span> -
+                <span id="age-max-val">64</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="bmi-filter">BMI Range</label>
+            <div class="range-slider">
+              <input type="range" id="bmi-min" min="15" max="55" value="15" />
+              <input type="range" id="bmi-max" min="15" max="55" value="55" />
+              <div class="range-values">
+                <span id="bmi-min-val">15</span> -
+                <span id="bmi-max-val">55</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Region</label>
+            <div class="checkbox-group">
+              <label
+                ><input
+                  type="checkbox"
+                  class="region-filter"
+                  value="northeast"
+                  checked
+                />
+                Northeast</label
+              >
+              <label
+                ><input
+                  type="checkbox"
+                  class="region-filter"
+                  value="northwest"
+                  checked
+                />
+                Northwest</label
+              >
+              <label
+                ><input
+                  type="checkbox"
+                  class="region-filter"
+                  value="southeast"
+                  checked
+                />
+                Southeast</label
+              >
+              <label
+                ><input
+                  type="checkbox"
+                  class="region-filter"
+                  value="southwest"
+                  checked
+                />
+                Southwest</label
+              >
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Smoker Status</label>
+            <div class="radio-group">
+              <label
+                ><input type="radio" name="smoker" value="all" checked />
+                All</label
+              >
+              <label
+                ><input type="radio" name="smoker" value="yes" /> Smokers</label
+              >
+              <label
+                ><input type="radio" name="smoker" value="no" />
+                Non-Smokers</label
+              >
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Gender</label>
+            <div class="radio-group">
+              <label
+                ><input type="radio" name="gender" value="all" checked />
+                All</label
+              >
+              <label
+                ><input type="radio" name="gender" value="male" /> Male</label
+              >
+              <label
+                ><input type="radio" name="gender" value="female" />
+                Female</label
+              >
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <button id="reset-filters" class="btn-reset">Reset Filters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Grid -->
+      <section class="charts-section">
+        <!-- Row 1: Distribution Charts -->
+        <div class="chart-row">
+          <div class="chart-container">
+            <h2 class="chart-title">Charges Distribution</h2>
+            <div id="histogram-chart" class="chart"></div>
+          </div>
+
+          <div class="chart-container">
+            <h2 class="chart-title">Smoker vs Non-Smoker Charges</h2>
+            <div id="boxplot-chart" class="chart"></div>
+          </div>
+        </div>
+
+        <!-- Row 2: Scatter Plots -->
+        <div class="chart-row">
+          <div class="chart-container">
+            <h2 class="chart-title">Age vs Charges</h2>
+            <div id="age-scatter-chart" class="chart"></div>
+          </div>
+
+          <div class="chart-container">
+            <h2 class="chart-title">BMI vs Charges</h2>
+            <div id="bmi-scatter-chart" class="chart"></div>
+          </div>
+        </div>
+
+        <!-- Row 3: Additional Analysis -->
+        <div class="chart-row">
+          <div class="chart-container">
+            <h2 class="chart-title">Regional Analysis</h2>
+            <div id="regional-chart" class="chart"></div>
+          </div>
+
+          <div class="chart-container">
+            <h2 class="chart-title">Gender Distribution</h2>
+            <div id="gender-chart" class="chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Insights Panel -->
+      <section class="insights-panel">
+        <h2 class="section-title">Key Insights</h2>
+        <div class="insights-grid">
+          <div class="insight-card">
+            <div class="insight-icon">🚬</div>
+            <h3>Smoking Impact</h3>
+            <p>
+              Smokers have significantly higher average charges compared to
+              non-smokers.
+            </p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">📈</div>
+            <h3>Age Correlation</h3>
+            <p>
+              Medical charges generally increase with age, especially after 50.
+            </p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">⚖️</div>
+            <h3>BMI Factor</h3>
+            <p>
+              Higher BMI values show positive correlation with increased
+              charges.
+            </p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">🗺️</div>
+            <h3>Regional Variations</h3>
+            <p>Different regions show varying average charge patterns.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>
+          Medical Insurance Charges Dashboard | Built with D3.js & Anime.js |
+          2026
+        </p>
+      </div>
+    </footer>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="tooltip"></div>
+
+    <!-- Scripts -->
+    <script src="js/data-loader.js"></script>
+    <script src="js/charts/histogram.js"></script>
+    <script src="js/charts/boxplot.js"></script>
+    <script src="js/charts/scatter.js"></script>
+    <script src="js/charts/bar-chart.js"></script>
+    <script src="js/charts/donut-chart.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

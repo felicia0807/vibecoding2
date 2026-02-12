@@ -1,0 +1,293 @@
+/* ===== Chart Specific Styles ===== */
+
+/* SVG Container */
+svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Axes */
+.axis {
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+.axis line,
+.axis path {
+    stroke: var(--bg-tertiary);
+    shape-rendering: crispEdges;
+}
+
+.axis text {
+    fill: var(--text-secondary);
+    font-family: 'Inter', sans-serif;
+}
+
+.axis-label {
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--text-primary);
+}
+
+/* Grid Lines */
+.grid line {
+    stroke: var(--bg-tertiary);
+    stroke-opacity: 0.3;
+    shape-rendering: crispEdges;
+}
+
+.grid path {
+    stroke-width: 0;
+}
+
+/* Histogram Bars */
+.bar {
+    fill: var(--primary);
+    transition: fill var(--transition-fast);
+    cursor: pointer;
+}
+
+.bar:hover {
+    fill: var(--accent);
+}
+
+/* Scatter Plot Points */
+.scatter-point {
+    stroke: rgba(255, 255, 255, 0.8);
+    stroke-width: 1.5;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.scatter-point:hover {
+    stroke-width: 2.5;
+    r: 8;
+}
+
+.scatter-point.smoker {
+    fill: var(--smoker);
+}
+
+.scatter-point.non-smoker {
+    fill: var(--non-smoker);
+}
+
+.scatter-point.male {
+    fill: var(--male);
+}
+
+.scatter-point.female {
+    fill: var(--female);
+}
+
+/* Box Plot */
+.box {
+    fill: var(--primary);
+    stroke: var(--text-primary);
+    stroke-width: 2;
+    opacity: 0.7;
+}
+
+.box.smoker {
+    fill: var(--smoker);
+}
+
+.box.non-smoker {
+    fill: var(--non-smoker);
+}
+
+.whisker {
+    stroke: var(--text-secondary);
+    stroke-width: 2;
+}
+
+.median-line {
+    stroke: var(--text-primary);
+    stroke-width: 3;
+}
+
+.outlier {
+    fill: var(--warning);
+    stroke: rgba(255, 255, 255, 0.5);
+    stroke-width: 1;
+}
+
+/* Bar Chart */
+.bar-group {
+    transition: opacity var(--transition-fast);
+}
+
+.bar-group:hover {
+    opacity: 1;
+}
+
+.bar-group .bar {
+    transition: all var(--transition-base);
+}
+
+.bar-label {
+    font-size: 12px;
+    font-weight: 600;
+    fill: var(--text-primary);
+    text-anchor: middle;
+}
+
+/* Donut Chart */
+.arc {
+    transition: all var(--transition-base);
+    cursor: pointer;
+}
+
+.arc:hover {
+    opacity: 0.8;
+}
+
+.arc-label {
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--text-primary);
+    pointer-events: none;
+}
+
+.donut-center-text {
+    font-size: 16px;
+    font-weight: 700;
+    fill: var(--text-primary);
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+.donut-center-label {
+    font-size: 12px;
+    font-weight: 400;
+    fill: var(--text-secondary);
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+/* Legend */
+.legend {
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+}
+
+.legend-item {
+    cursor: pointer;
+    transition: opacity var(--transition-fast);
+}
+
+.legend-item:hover {
+    opacity: 0.8;
+}
+
+.legend-item rect,
+.legend-item circle {
+    transition: all var(--transition-fast);
+}
+
+.legend-item:hover rect,
+.legend-item:hover circle {
+    stroke: var(--text-primary);
+    stroke-width: 2;
+}
+
+.legend-item text {
+    fill: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Reference Lines */
+.reference-line {
+    stroke: var(--warning);
+    stroke-width: 2;
+    stroke-dasharray: 5, 5;
+    opacity: 0.6;
+}
+
+.reference-label {
+    font-size: 11px;
+    fill: var(--warning);
+    font-weight: 600;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Chart Loading State */
+.chart-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    color: var(--text-tertiary);
+    font-size: 1rem;
+}
+
+.chart-loading::after {
+    content: '...';
+    animation: dots 1.5s infinite;
+}
+
+@keyframes dots {
+    0%, 20% {
+        content: '.';
+    }
+    40% {
+        content: '..';
+    }
+    60%, 100% {
+        content: '...';
+    }
+}
+
+/* No Data State */
+.no-data {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    color: var(--text-tertiary);
+    text-align: center;
+}
+
+.no-data-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.5;
+}
+
+.no-data-text {
+    font-size: 1rem;
+    font-weight: 500;
+}
